@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content="LOS REFLEJOS: terror en primera persona bajo los casinos de Las Vegas." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <title>LOS REFLEJOS — Terror bajo Las Vegas</title>
+  </head>
+  <body>
+    <main id="juego" aria-label="LOS REFLEJOS, videojuego de terror">
+      <div id="lienzo" aria-hidden="true"></div>
+      <div class="viñeta" aria-hidden="true"></div>
+      <div id="barras-cinematica" class="barras-cinematica" aria-hidden="true"></div>
+      <div id="fundido-final" class="fundido-final" aria-hidden="true"></div>
+
+      <section id="pantalla-carga" class="pantalla pantalla-carga">
+        <div class="marca">L<span>R</span></div>
+        <p class="sobretitulo">LAS VEGAS // 03:17 AM</p>
+        <h1>LOS<br /><span>REFLEJOS</span></h1>
+        <p id="texto-carga">Cargando el drenaje...</p>
+        <p id="consejo-carga" class="consejo-carga" aria-live="polite"></p>
+        <div class="barra-carga"><div id="progreso-carga"></div></div>
+      </section>
+
+      <section id="modal-instalar-ios" class="modal-config pantalla-oculta" role="dialog" aria-modal="true" aria-labelledby="titulo-instalar-ios">
+        <div class="panel panel-config">
+          <button class="cerrar-modal" data-cerrar-instalar aria-label="Cerrar instrucciones">×</button>
+          <p class="sobretitulo">INSTALACIÓN EN iPHONE / iPAD</p>
+          <h2 id="titulo-instalar-ios">AÑADIR A INICIO</h2>
+          <ol class="instrucciones-ios">
+            <li>Abre esta página en Safari y toca <strong>Compartir</strong>.</li>
+            <li>Elige <strong>Añadir a pantalla de inicio</strong>.</li>
+            <li>Confirma con <strong>Añadir</strong> para jugar sin conexión.</li>
+          </ol>
+          <button class="boton boton-principal" data-cerrar-instalar>CERRAR <span>→</span></button>
+        </div>
+      </section>
+
+      <section id="menu-principal" class="pantalla menu pantalla-oculta">
+        <div class="menu-contenido">
+          <p class="sobretitulo"><span class="punto-neon"></span> UNA HISTORIA DE SUPERVIVENCIA</p>
+          <h1>LOS<br /><span>REFLEJOS</span></h1>
+          <p class="frase">Bajo las luces de Las Vegas, algo se mueve contra la corriente.</p>
+          <nav class="menu-botones" aria-label="Menú principal">
+            <button id="boton-jugar" class="boton boton-principal">JUGAR <span>→</span></button>
+            <button id="boton-continuar-partida" class="boton pantalla-oculta">CONTINUAR PARTIDA</button>
+            <button id="boton-opciones" class="boton">OPCIONES</button>
+            <button id="boton-creditos" class="boton">CRÉDITOS</button>
+            <button id="boton-descarga" class="boton pantalla-oculta">DESCARGAR JUEGO</button>
+            <button id="boton-pantalla-completa" class="boton">PANTALLA COMPLETA</button>
+          </nav>
+          <p class="aviso-teclas">W A S D MOVER <i>·</i> RATÓN MIRAR <i>·</i> SHIFT CORRER <i>·</i> C AGACHARSE <i>·</i> F LINTERNA <i>·</i> E INTERACTUAR <i>·</i> TAB DIARIO</p>
+          <p id="estado-app" class="estado-app" role="status" aria-live="polite"></p>
+        </div>
+        <div id="aviso-girar" class="aviso-girar" aria-hidden="true">
+          <span aria-hidden="true">↻</span>
+          <strong>GIRA TU TELÉFONO</strong>
+          <p>Esta historia se juega mejor con la pantalla en horizontal.</p>
+        </div>
+        <p id="finales-desbloqueados" class="pie-pantalla">ACTOS 1–3 // UNA NOCHE QUE NO TERMINA</p>
+      </section>
+
+      <section id="introduccion" class="pantalla modal pantalla-oculta">
+        <div class="panel">
+          <p class="sobretitulo">DRENAJE DE LAS VEGAS // ALERTA</p>
+          <h2>ALGO VIENE<br /><span>CONTRA LA CORRIENTE.</span></h2>
+          <p>La lluvia ya no suena como lluvia. Las fogatas se apagan. Un vecino llegó corriendo: el agua subió y las siluetas se mueven en dirección contraria.</p>
+          <p class="instruccion-raton">Pulsa continuar para entrar. En ordenador, haz clic en la escena para capturar el ratón; pulsa ESC para liberarlo.</p>
+          <button id="boton-continuar" class="boton boton-principal">ENTRAR AL DRENAJE <span>→</span></button>
+        </div>
+      </section>
+
+      <section id="pantalla-pausa" class="pantalla modal pantalla-oculta">
+        <div class="panel">
+          <p class="sobretitulo">SEÑAL INTERRUMPIDA</p>
+          <h2>EN PAUSA</h2>
+          <button id="boton-reanudar" class="boton boton-principal">CONTINUAR <span>→</span></button>
+          <button id="boton-guardar-partida" class="boton">GUARDAR PARTIDA</button>
+          <button id="boton-volver-menu" class="boton">VOLVER AL MENÚ</button>
+        </div>
+      </section>
+
+      <section id="pantalla-final" class="pantalla modal pantalla-oculta">
+        <div class="panel panel-final">
+          <p class="sobretitulo">ACTO FINAL // LAS VEGAS</p>
+          <div id="vista-final-historia">
+            <h2 id="titulo-final">BAJO LA LLUVIA</h2>
+            <p id="texto-final"></p>
+            <ul id="detalles-final" class="detalles-final"></ul>
+            <div id="estadisticas-final" class="estadisticas-final"></div>
+            <p id="finales-finales-desbloqueados" class="finales-desbloqueados"></p>
+            <button id="boton-creditos-final" class="boton">VER CRÉDITOS</button>
+            <button id="boton-rejugar" class="boton boton-principal">VOLVER A JUGAR <span>↻</span></button>
+            <button id="boton-final-menu" class="boton">VOLVER AL MENÚ</button>
+          </div>
+          <div id="vista-final-creditos" class="pantalla-oculta">
+            <h2>CRÉDITOS</h2>
+            <p>LOS REFLEJOS</p>
+            <p>Una historia de supervivencia bajo Las Vegas.</p>
+            <p>Escenario, criaturas, iluminación y música generados proceduralmente con Three.js y Web Audio.</p>
+            <p id="creditos-estadisticas-final" class="creditos-estadisticas-final"></p>
+            <button id="boton-creditos-volver" class="boton">VOLVER AL DESENLACE</button>
+            <button id="boton-rejugar-creditos" class="boton boton-principal">VOLVER A JUGAR <span>↻</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="modal-nota" class="modal-config pantalla-oculta" role="dialog" aria-modal="true" aria-labelledby="titulo-nota">
+        <div class="panel panel-config">
+          <button id="cerrar-nota" class="cerrar-modal" aria-label="Cerrar nota">×</button>
+          <p class="sobretitulo">PERTENENCIAS DEL CAMPAMENTO</p>
+          <h2 id="titulo-nota">NOTA</h2>
+          <p id="texto-nota"></p>
+          <button class="boton boton-principal" data-cerrar-nota>CERRAR <span>→</span></button>
+        </div>
+      </section>
+
+      <section id="modal-diario" class="modal-config pantalla-oculta" role="dialog" aria-modal="true" aria-labelledby="titulo-diario">
+        <div class="panel panel-config panel-diario">
+          <button id="cerrar-diario" class="cerrar-modal" aria-label="Cerrar diario">×</button>
+          <p class="sobretitulo">ARCHIVO PERSONAL // TAB PARA CERRAR</p>
+          <h2 id="titulo-diario">DIARIO</h2>
+          <nav class="pestanas-diario" aria-label="Diario e inventario">
+            <button class="pestana-diario activa" data-diario-tab="notas">NOTAS</button>
+            <button class="pestana-diario" data-diario-tab="inventario">INVENTARIO</button>
+            <button class="pestana-diario" data-diario-tab="mapa">MAPA</button>
+            <button class="pestana-diario" data-diario-tab="extras">EXTRAS</button>
+          </nav>
+          <div id="diario-contenido" class="diario-contenido"></div>
+          <button id="boton-guardar-diario" class="boton">GUARDAR AHORA</button>
+        </div>
+      </section>
+
+      <section id="modal-decision" class="modal-config pantalla-oculta" role="dialog" aria-modal="true" aria-labelledby="titulo-decision">
+        <div class="panel panel-config">
+          <p class="sobretitulo">DECISIÓN // NO HAY VUELTA ATRÁS</p>
+          <h2 id="titulo-decision">DECIDE</h2>
+          <p id="texto-decision"></p>
+          <div id="opciones-decision" class="opciones-decision"></div>
+        </div>
+      </section>
+
+      <section id="modal-opciones" class="modal-config pantalla-oculta" role="dialog" aria-modal="true" aria-labelledby="titulo-opciones">
+        <div class="panel panel-config">
+          <button class="cerrar-modal" data-cerrar-modal aria-label="Cerrar opciones">×</button>
+          <p class="sobretitulo">AJUSTES DE SUPERVIVENCIA</p>
+          <h2 id="titulo-opciones">OPCIONES</h2>
+          <label class="ajuste"><span>VOLUMEN <output id="valor-volumen">35%</output></span><input id="opcion-volumen" type="range" min="0" max="100" value="35" /></label>
+          <label class="ajuste"><span>SENSIBILIDAD <output id="valor-sensibilidad">50%</output></span><input id="opcion-sensibilidad" type="range" min="10" max="100" value="50" /></label>
+          <label class="ajuste"><span>CALIDAD GRÁFICA</span><select id="opcion-calidad"><option value="auto">Automática</option><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option></select></label>
+          <label class="ajuste"><span>SUBTÍTULOS</span><input id="opcion-subtitulos" type="checkbox" checked /></label>
+          <label class="ajuste"><span>TAMAÑO DEL TEXTO</span><select id="opcion-tamano-texto"><option value="normal">Normal</option><option value="grande">Grande</option></select></label>
+          <label class="ajuste"><span>MODO DALTÓNICO · ALTO CONTRASTE</span><input id="opcion-daltonico" type="checkbox" /></label>
+          <label class="ajuste"><span>REDUCIR PARPADEOS Y SUSTOS</span><input id="opcion-reducir-sustos" type="checkbox" /></label>
+          <button class="boton boton-principal" data-cerrar-modal>GUARDAR Y CERRAR <span>→</span></button>
+        </div>
+      </section>
+
+      <section id="modal-creditos" class="modal-config pantalla-oculta" role="dialog" aria-modal="true" aria-labelledby="titulo-creditos">
+        <div class="panel panel-config">
+          <button class="cerrar-modal" data-cerrar-modal aria-label="Cerrar créditos">×</button>
+          <p class="sobretitulo">PROYECTO INDEPENDIENTE</p>
+          <h2 id="titulo-creditos">CRÉDITOS</h2>
+          <p>Una experiencia de terror en primera persona, creada con JavaScript y Three.js.</p>
+          <p>Modelos, materiales y sonidos se generan por código. No se utilizan recursos externos.</p>
+          <button class="boton boton-principal" data-cerrar-modal>VOLVER <span>→</span></button>
+        </div>
+      </section>
+
+      <div id="interfaz-juego" class="interfaz-juego pantalla-oculta">
+        <div class="indicador-superior"><span class="marca-pequena">LR</span><span>LAS VEGAS // DRENAJE</span></div>
+        <p id="objetivo-actual" class="objetivo-actual"></p>
+        <p id="consejo-tutorial" class="consejo-tutorial" aria-live="polite"></p>
+        <p id="indicador-interaccion" class="indicador-interaccion"></p>
+        <div class="reticula" aria-hidden="true"><i></i><b></b></div>
+        <p id="mensaje-juego" class="mensaje-juego"></p>
+        <div id="zona-mirar" class="zona-mirar" aria-hidden="true"></div>
+        <div class="controles-tactiles">
+          <div id="joystick" class="joystick" aria-label="Joystick virtual para moverse"><div id="joystick-punto"></div></div>
+          <button id="boton-correr-tactil" class="accion-tactil" aria-label="Mantener para correr">CORRER</button>
+          <button id="boton-agacharse-tactil" class="accion-tactil" aria-label="Alternar agacharse">AGACHARSE</button>
+          <button id="boton-linterna-tactil" class="accion-tactil" aria-label="Encender o apagar la linterna">LUZ F</button>
+          <button id="boton-haz-tactil" class="accion-tactil" aria-label="Mantener para concentrar el haz">HAZ</button>
+          <button id="boton-interactuar-tactil" class="accion-tactil" aria-label="Interactuar">INTERACTUAR</button>
+          <button id="boton-diario-tactil" class="accion-tactil" aria-label="Abrir diario">DIARIO</button>
+        </div>
+        <div id="hud-linterna" class="hud-linterna">
+          <span class="marca-bateria" aria-hidden="true">▰</span>
+          <span id="estado-linterna">LINTERNA ENCENDIDA</span>
+          <strong id="hud-bateria">BATERÍA 100%</strong>
+          <span id="estado-haz" class="estado-haz">HAZ CONCENTRADO · MANTÉN CLIC</span>
+        </div>
+        <div id="hud-aire" class="hud-aire" aria-live="polite">
+          <span>AIRE</span>
+          <strong id="valor-aire">100%</strong>
+          <div class="barra-aire"><i id="barra-aire"></i></div>
+        </div>
+        <p id="subtitulos" class="subtitulos" aria-live="polite"></p>
+        <p id="pensamiento-mateo" class="pensamiento-mateo" aria-live="polite"></p>
+        <div class="pista-movimiento">WASD / FLECHAS · SHIFT CORRER · C AGACHARSE · F LINTERNA · E INTERACTUAR · TAB DIARIO · F5 GUARDAR · ESC PAUSAR</div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

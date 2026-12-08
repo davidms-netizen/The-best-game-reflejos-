@@ -1,0 +1,26 @@
+{
+  "name": "los-reflejos",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "generate:icons": "node scripts/generate-icons.js"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^7.1.9",
+    "vite-plugin-pwa": "^1.1.0"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "14.0.6",
+      "minimatch": "11.0.10"
+    }
+  }
+}
